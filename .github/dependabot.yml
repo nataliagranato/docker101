@@ -9,6 +9,12 @@ updates:
   directory: "/" # Localização do workflow YAML
   schedule:
     interval: "daily"
+  groups:
+    # init, autobuild e analyze precisam da mesma versão, senão o autobuild
+    # recusa a config gravada pelo init. O grupo garante um PR único.
+    codeql-action:
+      patterns:
+        - "github/codeql-action*"
 
 - package-ecosystem: docker
   directory: /alpine
